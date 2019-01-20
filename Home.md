@@ -1,4 +1,5 @@
 # Initial installation and configuration
+------------------------------------------------------------------------------------------------------------------------
 
 ## Raspberry PI operating system
 I'm using Raspbian (stretch compatible) as it have full support for Raspberry PI, simple package manager and it's pretty stable
@@ -9,6 +10,8 @@ sudo passwd root (here because I'm lazys, copy pasta ftw)
 ### WXToIMG for ARM
 
 > sudo apt-get install predict python-setuptools ntp cmake libusb-1.0 git sox at nginx
+
+------------------------------------------------------------------------------------------------------------------------
 
 ## Install rtl_sdr
 
@@ -25,6 +28,9 @@ copy:
 `blacklist rtl2830`
 
 esc Shift-z-z
+
+------------------------------------------------------------------------------------------------------------------------
+
 clone rlt-sdr git repo:
 
 ` cd /tmp/`
@@ -49,12 +55,38 @@ clone rlt-sdr git repo:
 
 ` sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`
 
+------------------------------------------------------------------------------------------------------------------------
+
 ## Install WXToIMG
 There's a deb package for it
 
 > cd ~
 > wget https://wxtoimgrestored.xyz/beta/wxtoimg-armhf-2.11.2-beta.deb
 > sudo dpkg -i wxtoimg-armhf-2.11.2-beta.deb
+
+`rtl_test`
+
+------------------------------------------------------------------------------------------------------------------------
+
+set ground position in predict; https://gps-coordinates.org/ (need North and west, enter the non decimal version as it is too stupid to accept negatives)
+
+predict
+
+attempting to git clone using your code fails for some reason.
+
+wxtoimg must be run once;
+
+wxtoimg
+
+exit, now run
+
+xwxtoimg
+
+set ground position in predict; https://gps-coordinates.org/ (need North and east)
+
+------------------------------------------------------------------------------------------------------------------------
+I still have not gotten this part to work properly.
+------------------------------------------------------------------------------------------------------------------------
 
 ## Raspberry-noaa configuration
 Clone this repo
