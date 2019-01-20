@@ -14,13 +14,13 @@ sudo passwd root (here because I'm lazys, copy pasta ftw)
 
 vim is not installed by default on rpi "stretch"
 
-> sudo vi /etc/modprobe.d/rtlsdr.conf
+`sudo vi /etc/modprobe.d/rtlsdr.conf`
 
 copy:
 
-> blacklist dvb_usb_rtl28xxu
-> blacklist rtl2832
-> blacklist rtl2830
+`blacklist dvb_usb_rtl28xxu
+blacklist rtl2832
+blacklist rtl2830`
 
 esc Shift-z-z
 clone rlt-sdr git repo:
