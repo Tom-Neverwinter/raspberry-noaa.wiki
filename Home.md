@@ -18,23 +18,35 @@ vim is not installed by default on rpi "stretch"
 
 copy:
 
-`blacklist dvb_usb_rtl28xxu
-blacklist rtl2832
-blacklist rtl2830`
+`blacklist dvb_usb_rtl28xxu`
+
+`blacklist rtl2832`
+
+`blacklist rtl2830`
 
 esc Shift-z-z
 clone rlt-sdr git repo:
 
 ` cd /tmp/`
+
 ` git clone https://github.com/osmocom/rtl-sdr`
+
 ` cd rtl-sdr/`
+
 ` mkdir build`
+
 ` cd build`
+
 ` cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON`
+
 ` make`
+
 ` sudo make install`
+
 ` sudo ldconfig`
+
 ` cd /tmp/`
+
 ` sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`
 
 ## Install WXToIMG
