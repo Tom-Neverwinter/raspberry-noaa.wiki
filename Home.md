@@ -5,12 +5,12 @@ I'm using Raspbian (stretch compatible) as it have full support for Raspberry PI
 
 sudo passwd root (here because I'm lazys, copy pasta ftw)
 
-### Required packages and software
-WXToIMG for ARM
+## Required packages and software
+### WXToIMG for ARM
 
 > sudo apt-get install predict python-setuptools ntp cmake libusb-1.0 git sox at nginx
 
-Install rtl_sdr
+## Install rtl_sdr
 
 vim is not installed by default on rpi "stretch"
 
@@ -37,14 +37,14 @@ clone rlt-sdr git repo:
 ` cd /tmp/`
 ` sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`
 
-Install WXToIMG
+## Install WXToIMG
 There's a deb package for it
 
 > cd ~
 > wget https://wxtoimgrestored.xyz/beta/wxtoimg-armhf-2.11.2-beta.deb
 > sudo dpkg -i wxtoimg-armhf-2.11.2-beta.deb
 
-Raspberry-noaa configuration
+## Raspberry-noaa configuration
 Clone this repo
 cd ~
 git@github.com:reynico/raspberry-noaa.git
