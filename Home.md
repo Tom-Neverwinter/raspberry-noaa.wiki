@@ -1,11 +1,11 @@
-``Initial installation and configuration
+# Initial installation and configuration
 
-Raspberry PI operating system
+## Raspberry PI operating system
 I'm using Raspbian (stretch compatible) as it have full support for Raspberry PI, simple package manager and it's pretty stable
 
 sudo passwd root (here because I'm lazys, copy pasta ftw)
 
-Required packages and software
+### Required packages and software
 WXToIMG for ARM
 
 > sudo apt-get install predict python-setuptools ntp cmake libusb-1.0 git sox at nginx
