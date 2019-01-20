@@ -114,7 +114,12 @@ cp schedule.sh /home/pi/weather/predict
 cp schedule_sat.sh /home/pi/weather/predict
 cp sun.py /home/pi/weather/predict
 
-
+chmod +x post.py
+chmod +x prune.sh
+chmod +x receive.sh
+chmod +x schedule.sh
+chmod +x schedule_sat.sh
+chmod +x sun.py
 
 ------------------------------------------------------------------------------------------------------------------------
 I still have not gotten this part to work properly.
