@@ -25,17 +25,17 @@ copy:
 esc Shift-z-z
 clone rlt-sdr git repo:
 
-`> cd /tmp/`
-`> git clone https://github.com/osmocom/rtl-sdr`
-`> cd rtl-sdr/`
-`> mkdir build`
-`> cd build`
-`> cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON`
-`> make`
-`> sudo make install`
-`> sudo ldconfig`
-`> cd /tmp/`
-`> sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`
+` cd /tmp/`
+` git clone https://github.com/osmocom/rtl-sdr`
+` cd rtl-sdr/`
+` mkdir build`
+` cd build`
+` cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON`
+` make`
+` sudo make install`
+` sudo ldconfig`
+` cd /tmp/`
+` sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`
 
 Install WXToIMG
 There's a deb package for it
