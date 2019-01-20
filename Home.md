@@ -56,6 +56,16 @@ clone rlt-sdr git repo:
 ` sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`
 
 ------------------------------------------------------------------------------------------------------------------------
+set ground position in predict; https://gps-coordinates.org/ (need North and west, enter the non decimal version as it is too stupid to accept negatives)
+
+`predict`
+
+`G`
+
+set long and latitude
+
+
+------------------------------------------------------------------------------------------------------------------------
 
 ## Install WXToIMG
 There's a deb package for it
@@ -83,6 +93,28 @@ exit, now run
 `xwxtoimg`
 
 set ground position in predict; https://gps-coordinates.org/ (need North and east)
+mess with xwxtoimg settings. remind users to update and enter product code.
+
+--------------------------------------------------------------------------------------------------------------
+
+`cd ~`
+
+`mkdir weather`
+
+`cd weather`
+
+`mkdir predict`
+
+`cd predict`
+
+cp post.py /home/pi/weather/predict
+cp prune.sh /home/pi/weather/predict
+cp receive.sh /home/pi/weather/predict
+cp schedule.sh /home/pi/weather/predict
+cp schedule_sat.sh /home/pi/weather/predict
+cp sun.py /home/pi/weather/predict
+
+
 
 ------------------------------------------------------------------------------------------------------------------------
 I still have not gotten this part to work properly.
