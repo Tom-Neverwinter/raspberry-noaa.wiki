@@ -76,11 +76,11 @@ attempting to git clone using your code fails for some reason.
 
 wxtoimg must be run once;
 
-wxtoimg
+`wxtoimg`
 
 exit, now run
 
-xwxtoimg
+`xwxtoimg`
 
 set ground position in predict; https://gps-coordinates.org/ (need North and east)
 
@@ -90,23 +90,23 @@ I still have not gotten this part to work properly.
 
 ## Raspberry-noaa configuration
 Clone this repo
-cd ~
-git@github.com:reynico/raspberry-noaa.git
-Move .noaa.conf to your home folder
+`cd ~`
+`git@github.com:reynico/raspberry-noaa.git`
+`Move .noaa.conf to your home folder`
 
-mv raspberry-noaa/.noaa.conf ~/.noaa.conf
+`mv raspberry-noaa/.noaa.conf ~/.noaa.conf`
 Set your NOAA_HOME and NOAA_OUTPUT paths
 
 Cron the scheduling job
-cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | crontab -
+`cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | crontab -`
 Set your Twitter credentials
 Go to Twitter Developer site and apply for a developer account.
 Set your credentials on post.py
-CONSUMER_KEY = ''
-CONSUMER_SECRET = ''
-ACCESS_TOKEN_KEY = ''
-ACCESS_TOKEN_SECRET = ''
+`CONSUMER_KEY = ''`
+`CONSUMER_SECRET = ''`
+`ACCESS_TOKEN_KEY = ''`
+`ACCESS_TOKEN_SECRET = ''`
 Set Nginx vhost
-Copy the nginx.cfg file to /etc/nginx/conf.d/ folder. Configure your paths then reload nginx
+Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths then reload nginx
 
-sudo systemctl reload nginx
+`sudo systemctl reload nginx`
