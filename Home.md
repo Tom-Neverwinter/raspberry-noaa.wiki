@@ -140,3 +140,5 @@ http://voiceoverman.wixsite.com/noaam2/setting-up-ubuntu-
 https://github.com/evansgp/raspbian-sdr
 
 https://drive.google.com/drive/folders/1WViWl7iWC1_keWlAQevRP7une2DGdugp
+
+https://do7psl.de/weather-fax-wxtoimg-raspberry-pi-wetterdaten-weewx/
