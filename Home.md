@@ -64,7 +64,7 @@ set ground position in predict; https://gps-coordinates.org/ (need North and wes
 
 `predict`
 
-sudo apt-get install alsamixergui
+
 
 wxtoimg must be run once;
 
