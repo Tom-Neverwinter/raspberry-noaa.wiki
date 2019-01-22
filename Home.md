@@ -136,3 +136,5 @@ Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths the
 * `cp sun.py /home/pi/weather/predict`
 
 http://voiceoverman.wixsite.com/noaam2/setting-up-ubuntu-
+
+https://github.com/evansgp/raspbian-sdr
