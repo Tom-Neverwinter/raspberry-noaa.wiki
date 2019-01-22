@@ -138,3 +138,5 @@ Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths the
 http://voiceoverman.wixsite.com/noaam2/setting-up-ubuntu-
 
 https://github.com/evansgp/raspbian-sdr
+
+https://drive.google.com/drive/folders/1WViWl7iWC1_keWlAQevRP7une2DGdugp
