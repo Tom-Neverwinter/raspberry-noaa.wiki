@@ -2,7 +2,7 @@
 ------------------------------------------------------------------------------------------------------------------------
 
 ## Raspberry PI operating system
-I'm using Raspbian (stretch compatible) as it have full support for Raspberry PI, simple package manager and it's pretty stable
+I'm using Raspbian (stretch NOT compatible) as it have full support for Raspberry PI, simple package manager and it's pretty stable I'm using this; http://downloads.raspberrypi.org/raspbian/images/raspbian-2017-07-05/ (needs alsamixer)
 
 sudo passwd root (here because I'm lazy, copy pasta ftw)
 
@@ -101,7 +101,7 @@ git clone https://github.com/reynico/raspberry-noaa.git
 * `chmod +x sun.py`
 
 ------------------------------------------------------------------------------------------------------------------------
-I still have not gotten this part to work properly.
+I still have not gotten this part to work properly. junk pile and stuff to work on.
 ------------------------------------------------------------------------------------------------------------------------
 
 ## Raspberry-noaa configuration
@@ -134,3 +134,5 @@ Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths the
 * `cp schedule.sh /home/pi/weather/predict`
 * `cp schedule_sat.sh /home/pi/weather/predict`
 * `cp sun.py /home/pi/weather/predict`
+
+http://voiceoverman.wixsite.com/noaam2/setting-up-ubuntu-
