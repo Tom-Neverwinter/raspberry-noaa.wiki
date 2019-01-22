@@ -31,17 +31,20 @@ esc Shift-z-z
 
 clone rlt-sdr git repo:
 
-> cd /tmp/
-> git clone https://github.com/osmocom/rtl-sdr
->cd rtl-sdr/
-> mkdir build
-> cd build
-> cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON
-> make
-> sudo make install
-> sudo ldconfig
-> cd /tmp/
-> sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/
+* > cd /tmp/
+* > git clone https://github.com/osmocom/rtl-sdr
+* > cd rtl-sdr/
+* > mkdir build
+* > cd build
+* > cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON
+* > make
+* > sudo make install
+* > sudo ldconfig
+* > cd /tmp/
+* > sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/
+
+
+
 
 ------------------------------------------------------------------------------------------------------------------------
 set ground position in predict; https://gps-coordinates.org/ (need North and west, enter the non decimal version as it is too stupid to accept negatives)
@@ -67,7 +70,7 @@ There's a deb package for it
 
 set ground position in predict; https://gps-coordinates.org/ (need North and west, enter the non decimal version as it is too stupid to accept negatives)
 
-predict
+`predict`
 
 attempting to git clone using your code fails for some reason.
 
@@ -94,19 +97,19 @@ mess with xwxtoimg settings. remind users to update and enter product code.
 
 `cd predict`
 
-cp post.py /home/pi/weather/predict
-cp prune.sh /home/pi/weather/predict
-cp receive.sh /home/pi/weather/predict
-cp schedule.sh /home/pi/weather/predict
-cp schedule_sat.sh /home/pi/weather/predict
-cp sun.py /home/pi/weather/predict
+`cp post.py /home/pi/weather/predict`
+`cp prune.sh /home/pi/weather/predict`
+`cp receive.sh /home/pi/weather/predict`
+`cp schedule.sh /home/pi/weather/predict`
+`cp schedule_sat.sh /home/pi/weather/predict`
+`cp sun.py /home/pi/weather/predict`
 
-chmod +x post.py
-chmod +x prune.sh
-chmod +x receive.sh
-chmod +x schedule.sh
-chmod +x schedule_sat.sh
-chmod +x sun.py
+`chmod +x post.py`
+`chmod +x prune.sh`
+`chmod +x receive.sh`
+`chmod +x schedule.sh`
+`chmod +x schedule_sat.sh`
+`chmod +x sun.py`
 
 ------------------------------------------------------------------------------------------------------------------------
 I still have not gotten this part to work properly.
@@ -134,3 +137,4 @@ Set Nginx vhost
 Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths then reload nginx
 
 `sudo systemctl reload nginx`
+***
