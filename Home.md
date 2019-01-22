@@ -43,18 +43,6 @@ clone rlt-sdr git repo:
 * > cd /tmp/
 * > sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/
 
-
-
-
-------------------------------------------------------------------------------------------------------------------------
-set ground position in predict; https://gps-coordinates.org/ (need North and west, enter the non decimal version as it is too stupid to accept negatives)
-
-> predict
-> G
-
-set long and latitude
-
-
 ------------------------------------------------------------------------------------------------------------------------
 
 ## Install WXToIMG
@@ -64,7 +52,11 @@ There's a deb package for it
 > wget https://wxtoimgrestored.xyz/beta/wxtoimg-armhf-2.11.2-beta.deb
 > sudo dpkg -i wxtoimg-armhf-2.11.2-beta.deb
 
+------------------------------------------------------------------------------------------------------------------------
+
 `rtl_test`
+
+confirm radio is working.
 
 ------------------------------------------------------------------------------------------------------------------------
 
@@ -72,7 +64,7 @@ set ground position in predict; https://gps-coordinates.org/ (need North and wes
 
 `predict`
 
-attempting to git clone using your code fails for some reason.
+sudo apt-get install alsamixergui
 
 wxtoimg must be run once;
 
@@ -85,31 +77,28 @@ exit, now run
 set ground position in predict; https://gps-coordinates.org/ (need North and east)
 mess with xwxtoimg settings. remind users to update and enter product code.
 
+2018 Professional Edition Upgrade Key
+Given that the original dev seems to have wanted to make the full version available to everyone before disappearing, I'm putting a valid license key/info here - if someone wants this removed, feel free to get in touch and I'll take it down. 
+
+Full Name: Kevin Schuchmann
+Email Address: your email address 
+Upgrade Key: CGHZ-PP9G-EAJZ-AWKK-NDNX
+
+--------------------------------------------------------------------------------------------------------------
+scripts
 --------------------------------------------------------------------------------------------------------------
 
-`cd ~`
 
-`mkdir weather`
+cd ~
 
-`cd weather`
+git clone https://github.com/reynico/raspberry-noaa.git
 
-`mkdir predict`
-
-`cd predict`
-
-`cp post.py /home/pi/weather/predict`
-`cp prune.sh /home/pi/weather/predict`
-`cp receive.sh /home/pi/weather/predict`
-`cp schedule.sh /home/pi/weather/predict`
-`cp schedule_sat.sh /home/pi/weather/predict`
-`cp sun.py /home/pi/weather/predict`
-
-`chmod +x post.py`
-`chmod +x prune.sh`
-`chmod +x receive.sh`
-`chmod +x schedule.sh`
-`chmod +x schedule_sat.sh`
-`chmod +x sun.py`
+* `chmod +x post.py`
+* `chmod +x prune.sh`
+* `chmod +x receive.sh`
+* `chmod +x schedule.sh`
+* `chmod +x schedule_sat.sh`
+* `chmod +x sun.py`
 
 ------------------------------------------------------------------------------------------------------------------------
 I still have not gotten this part to work properly.
@@ -137,4 +126,11 @@ Set Nginx vhost
 Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths then reload nginx
 
 `sudo systemctl reload nginx`
-***
+
+
+* `cp post.py /home/pi/weather/predict`
+* `cp prune.sh /home/pi/weather/predict`
+* `cp receive.sh /home/pi/weather/predict`
+* `cp schedule.sh /home/pi/weather/predict`
+* `cp schedule_sat.sh /home/pi/weather/predict`
+* `cp sun.py /home/pi/weather/predict`
