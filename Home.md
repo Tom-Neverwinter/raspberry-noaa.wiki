@@ -4,7 +4,7 @@
 ## Raspberry PI operating system
 I'm using Raspbian (stretch compatible) as it have full support for Raspberry PI, simple package manager and it's pretty stable
 
-sudo passwd root (here because I'm lazys, copy pasta ftw)
+sudo passwd root (here because I'm lazy, copy pasta ftw)
 
 ## Required packages and software
 ### WXToIMG for ARM
@@ -14,8 +14,6 @@ sudo passwd root (here because I'm lazys, copy pasta ftw)
 ------------------------------------------------------------------------------------------------------------------------
 
 ## Install rtl_sdr
-
-vim is not installed by default on rpi "stretch"
 
 `sudo vi /etc/modprobe.d/rtlsdr.conf`
 
@@ -33,27 +31,17 @@ esc Shift-z-z
 
 clone rlt-sdr git repo:
 
-` cd /tmp/`
-
-` git clone https://github.com/osmocom/rtl-sdr`
-
-` cd rtl-sdr/`
-
-` mkdir build`
-
-` cd build`
-
-` cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON`
-
-` make`
-
-` sudo make install`
-
-` sudo ldconfig`
-
-` cd /tmp/`
-
-` sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/`
+> cd /tmp/
+> git clone https://github.com/osmocom/rtl-sdr
+>cd rtl-sdr/
+> mkdir build
+> cd build
+> cmake ../ -DINSTALL_UDEV_RULES=ON -DDETACH_KERNEL_DRIVER=ON
+> make
+> sudo make install
+> sudo ldconfig
+> cd /tmp/
+> sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/
 
 ------------------------------------------------------------------------------------------------------------------------
 set ground position in predict; https://gps-coordinates.org/ (need North and west, enter the non decimal version as it is too stupid to accept negatives)
