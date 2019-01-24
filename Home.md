@@ -6,7 +6,7 @@ I'm using Raspbian (stretch NOT compatible) as it have full support for Raspberr
 
 `sudo passwd root` (here because I'm lazy, copy pasta ftw)
 
-`sudo raspi-config` ( Interfacing Options)
+`sudo raspi-config` ( Interfacing Options) enable ssh
 
 ## Required packages and software
 ### WXToIMG for ARM
