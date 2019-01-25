@@ -86,15 +86,39 @@ Full Name: Kevin Schuchmann
 Email Address: your email address 
 Upgrade Key: CGHZ-PP9G-EAJZ-AWKK-NDNX
 
+### install tweepy
+Twitter upload
+
+> sudo pip install -U pip (this will uninstall pip and replace it with a version that works).
+
+
+> sudo pip install tweepy
 
 --------------------------------------------------------------------------------------------------------------
-scripts
+## scripts
 --------------------------------------------------------------------------------------------------------------
 
 
 cd ~
 
-git clone https://github.com/reynico/raspberry-noaa.git
+git clone https://github.com/Tom-Neverwinter/raspberry-noaa.git
+
+`cd ~`
+`Move .noaa.conf to your home folder`
+
+`mv raspberry-noaa/.noaa.conf ~/.noaa.conf`
+
+Set your NOAA_HOME and NOAA_OUTPUT paths???
+
+* `mv post.py /home/pi/weather/predict`
+* `mv prune.sh /home/pi/weather/predict`
+* `mv receive.sh /home/pi/weather/predict`
+* `mv schedule.sh /home/pi/weather/predict`
+* `mv schedule_sat.sh /home/pi/weather/predict`
+* `mv sun.py /home/pi/weather/predict`
+
+if you want to add google drive functionality, edit receive.sh
+https://olivermarshall.net/how-to-upload-a-file-to-google-drive-from-the-command-line/
 
 * `chmod +x post.py`
 * `chmod +x prune.sh`
@@ -103,21 +127,6 @@ git clone https://github.com/reynico/raspberry-noaa.git
 * `chmod +x schedule_sat.sh`
 * `chmod +x sun.py`
 
-------------------------------------------------------------------------------------------------------------------------
-I still have not gotten this part to work properly. junk pile and stuff to work on.
-------------------------------------------------------------------------------------------------------------------------
-
-## Raspberry-noaa configuration
-Clone this repo
-`cd ~`
-`git@github.com:reynico/raspberry-noaa.git`
-`Move .noaa.conf to your home folder`
-
-`mv raspberry-noaa/.noaa.conf ~/.noaa.conf`
-Set your NOAA_HOME and NOAA_OUTPUT paths
-
-Cron the scheduling job
-`cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | crontab -`
 Set your Twitter credentials
 Go to Twitter Developer site and apply for a developer account.
 Set your credentials on post.py
@@ -125,18 +134,21 @@ Set your credentials on post.py
 `CONSUMER_SECRET = ''`
 `ACCESS_TOKEN_KEY = ''`
 `ACCESS_TOKEN_SECRET = ''`
+
 Set Nginx vhost
 Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths then reload nginx
 
+> mv nginx.cfg /etc/nginx/conf.d/
+
 `sudo systemctl reload nginx`
 
+Cron the scheduling job
+`cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | crontab -`
 
-* `cp post.py /home/pi/weather/predict`
-* `cp prune.sh /home/pi/weather/predict`
-* `cp receive.sh /home/pi/weather/predict`
-* `cp schedule.sh /home/pi/weather/predict`
-* `cp schedule_sat.sh /home/pi/weather/predict`
-* `cp sun.py /home/pi/weather/predict`
+
+------------------------------------------------------------------------------------------------------------------------
+I still have not gotten this part to work properly. junk pile and stuff to work on.
+------------------------------------------------------------------------------------------------------------------------
 
 http://voiceoverman.wixsite.com/noaam2/setting-up-ubuntu-
 
