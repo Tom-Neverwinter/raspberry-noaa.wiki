@@ -119,8 +119,9 @@ Upgrade Key: CGHZ-PP9G-EAJZ-AWKK-NDNX
 Twitter upload
 
 ```
-sudo pip install -U pip (this will uninstall pip and replace it with a version that works).
+sudo pip install -U pip 
 ```
+(this will uninstall pip and replace it with a version that works).
 
 ```
 sudo pip install tweepy
