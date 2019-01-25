@@ -154,7 +154,8 @@ Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths the
 
 fstab
 
-> sudo mv /home/pi/raspberry-noaa/fstab /etc/fstab
+> /etc/fstab
+modify and add from downloaded git
 
 Cron the scheduling job
 `cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | crontab -`
