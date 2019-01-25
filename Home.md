@@ -135,10 +135,9 @@ cd ~
 git clone https://github.com/Tom-Neverwinter/raspberry-noaa.git
 ```
 
-
-Move .noaa.conf to your home folder
-
+rename noaa.conf to .noaa.conf (odd linux issue) then Move .noaa.conf to your home folder
 ```
+sudo mv /home/pi/raspberry-noaa/noaa.conf /home/pi/raspberry-noaa/.noaa.conf
 sudo cp /home/pi/raspberry-noaa/.noaa.conf ~/
 ```
 
