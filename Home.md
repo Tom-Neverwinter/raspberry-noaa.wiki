@@ -148,7 +148,7 @@ Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths the
 
 > sudo mv nginx.cfg /etc/nginx/conf.d/
 
-> mv /home/pi/raspberry-noaa/index.html /var/www/
+> sudo mv /home/pi/raspberry-noaa/index.html /var/www/
 
 `sudo systemctl reload nginx`
 
