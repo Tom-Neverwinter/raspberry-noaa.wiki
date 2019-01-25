@@ -65,7 +65,6 @@ sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/
 ------------------------------------------------------------------------------------------------------------------------
 
 ## Install WXToIMG
-There's a deb package for it
 
 ```
 cd ~
@@ -140,9 +139,8 @@ git clone https://github.com/Tom-Neverwinter/raspberry-noaa.git
 Move .noaa.conf to your home folder
 
 ```
-cd ~
-cp raspberry-noaa/.noaa.conf ~/.noaa.conf
-mv raspberry-noaa/.noaa.conf /root/
+sudo cp /home/pi/raspberry-noaa/.noaa.conf ~/.noaa.conf
+sudo cp /home/pi/raspberry-noaa/.noaa.conf /root
 ```
 
 Set your NOAA_HOME and NOAA_OUTPUT paths???
