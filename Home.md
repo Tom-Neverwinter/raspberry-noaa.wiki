@@ -140,7 +140,6 @@ Move .noaa.conf to your home folder
 
 ```
 sudo cp /home/pi/raspberry-noaa/noaa.conf ~/
-sudo cp /home/pi/raspberry-noaa/noaa.conf /root
 ```
 
 Set your NOAA_HOME and NOAA_OUTPUT paths???
