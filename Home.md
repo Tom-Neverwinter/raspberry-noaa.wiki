@@ -9,6 +9,9 @@ I'm using Raspbian (stretch NOT compatible) as it have full support for Raspberr
 `sudo raspi-config` ( Interfacing Options) enable ssh
 
 ## Required packages and software
+
+> sudo apt-get update
+
 ### WXToIMG for ARM
 
 > sudo apt-get install predict python-setuptools ntp cmake libusb-1.0 git sox at nginx
