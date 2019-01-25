@@ -16,17 +16,23 @@ sudo raspi-config
 
 ## Required packages and software
 
-> sudo apt-get update
+```
+sudo apt-get update
+```
 
 ### WXToIMG for ARM
 
-> sudo apt-get install predict python-setuptools ntp cmake libusb-1.0 git sox at nginx
+```
+sudo apt-get install predict python-setuptools ntp cmake libusb-1.0 git sox at nginx
+```
 
 ------------------------------------------------------------------------------------------------------------------------
 
 ## Install rtl_sdr
 
-`sudo vi /etc/modprobe.d/rtlsdr.conf`
+```
+sudo vi /etc/modprobe.d/rtlsdr.conf
+```
 
 copy:
 
@@ -61,13 +67,17 @@ sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/
 ## Install WXToIMG
 There's a deb package for it
 
-> cd ~
-> wget https://wxtoimgrestored.xyz/beta/wxtoimg-armhf-2.11.2-beta.deb
-> sudo dpkg -i wxtoimg-armhf-2.11.2-beta.deb
+```
+cd ~
+wget https://wxtoimgrestored.xyz/beta/wxtoimg-armhf-2.11.2-beta.deb
+sudo dpkg -i wxtoimg-armhf-2.11.2-beta.deb
+```
 
 ------------------------------------------------------------------------------------------------------------------------
 
-`rtl_test`
+```
+rtl_test
+```
 
 confirm radio is working.
 
@@ -75,17 +85,21 @@ confirm radio is working.
 
 set ground position in predict; https://gps-coordinates.org/ (need North and west, enter the non decimal version as it is too stupid to accept negatives)
 
-`predict`
+```
+predict
+```
 
+### wxtoimg must be run once;
 
-
-wxtoimg must be run once;
-
-`wxtoimg`
+```
+wxtoimg
+```
 
 exit, now run
 
-`xwxtoimg`
+```
+xwxtoimg
+```
 
 set ground position in predict; https://gps-coordinates.org/ (need North and east)
 mess with xwxtoimg settings. remind users to update and enter product code.
@@ -93,75 +107,87 @@ mess with xwxtoimg settings. remind users to update and enter product code.
 2018 Professional Edition Upgrade Key
 Given that the original dev seems to have wanted to make the full version available to everyone before disappearing, I'm putting a valid license key/info here - if someone wants this removed, feel free to get in touch and I'll take it down. 
 
-1. Full Name: Kevin Schuchmann
-1. Email Address: your email address 
-1. Upgrade Key: CGHZ-PP9G-EAJZ-AWKK-NDNX
+```
+Full Name: Kevin Schuchmann
+Email Address: your email address 
+Upgrade Key: CGHZ-PP9G-EAJZ-AWKK-NDNX
+```
 
 ### install tweepy
 Twitter upload
 
-> sudo pip install -U pip (this will uninstall pip and replace it with a version that works).
+```
+sudo pip install -U pip (this will uninstall pip and replace it with a version that works).
+```
 
-
-> sudo pip install tweepy
+```
+sudo pip install tweepy
+```
 
 --------------------------------------------------------------------------------------------------------------
 ## scripts
 --------------------------------------------------------------------------------------------------------------
 
-
+```
 cd ~
-
 git clone https://github.com/Tom-Neverwinter/raspberry-noaa.git
+```
 
-`cd ~`
 
 Move .noaa.conf to your home folder
 
+```
+`cd ~`
 `mv raspberry-noaa/.noaa.conf ~/.noaa.conf`
+```
 
 Set your NOAA_HOME and NOAA_OUTPUT paths???
 
-* `mkdir /home/pi/weather`
-* `mkdir /home/pi/weather/predict`
+```
+mkdir /home/pi/weather
+mkdir /home/pi/weather/predict
 
-* `mv /home/pi/raspberry-noaa/post.py /home/pi/weather/predict`
-* `mv /home/pi/raspberry-noaa/prune.sh /home/pi/weather/predict`
-* `mv /home/pi/raspberry-noaa/receive.sh /home/pi/weather/predict`
-* `mv /home/pi/raspberry-noaa/schedule.sh /home/pi/weather/predict`
-* `mv /home/pi/raspberry-noaa/schedule_sat.sh /home/pi/weather/predict`
-* `mv /home/pi/raspberry-noaa/sun.py /home/pi/weather/predict`
+mv /home/pi/raspberry-noaa/post.py /home/pi/weather/predict
+mv /home/pi/raspberry-noaa/prune.sh /home/pi/weather/predict
+mv /home/pi/raspberry-noaa/receive.sh /home/pi/weather/predict
+mv /home/pi/raspberry-noaa/schedule.sh /home/pi/weather/predict
+mv /home/pi/raspberry-noaa/schedule_sat.sh /home/pi/weather/predict
+mv /home/pi/raspberry-noaa/sun.py /home/pi/weather/predict
+```
 
 if you want to add google drive functionality, edit receive.sh
 https://olivermarshall.net/how-to-upload-a-file-to-google-drive-from-the-command-line/
 
+```
 cd weather/predict/
-
-* `chmod +x post.py`
-* `chmod +x prune.sh`
-* `chmod +x receive.sh`
-* `chmod +x schedule.sh`
-* `chmod +x schedule_sat.sh`
-* `chmod +x sun.py`
+chmod +x post.py
+chmod +x prune.sh
+chmod +x receive.sh
+chmod +x schedule.sh
+chmod +x schedule_sat.sh
+chmod +x sun.py
+```
 
 Set your Twitter credentials
 Go to Twitter Developer site and apply for a developer account.
 Set your credentials on post.py
-`CONSUMER_KEY = ''`
-`CONSUMER_SECRET = ''`
-`ACCESS_TOKEN_KEY = ''`
-`ACCESS_TOKEN_SECRET = ''`
+
+```
+CONSUMER_KEY = ''
+CONSUMER_SECRET = ''
+ACCESS_TOKEN_KEY = ''
+ACCESS_TOKEN_SECRET = ''
+```
 
 Set Nginx vhost
 Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths then reload nginx
 
-> cd /home/pi/raspberry-noaa
-
-> sudo mv nginx.cfg /etc/nginx/conf.d/
-
-> sudo mv /home/pi/raspberry-noaa/index.html /var/www/
-
-`sudo systemctl reload nginx`
+```
+cd /home/pi/raspberry-noaa
+sudo mv nginx.cfg /etc/nginx/conf.d/
+sudo mv /home/pi/raspberry-noaa/index.html /var/www/
+sudo systemctl reload nginx
+```
 
 fstab
 
@@ -169,11 +195,15 @@ fstab
 modify and add from downloaded git
 
 Cron the scheduling job
-`cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | crontab -`
+```
+cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | crontab -
+```
 
 run it!!!
 
-> /home/pi/raspberry-noaa/schedule.sh
+```
+/home/pi/raspberry-noaa/schedule.sh
+```
 
 ------------------------------------------------------------------------------------------------------------------------
 I still have not gotten this part to work properly. junk pile and stuff to work on.
