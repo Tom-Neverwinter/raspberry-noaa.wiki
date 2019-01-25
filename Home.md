@@ -111,6 +111,9 @@ Move .noaa.conf to your home folder
 
 Set your NOAA_HOME and NOAA_OUTPUT paths???
 
+* `mkdir /home/pi/weather`
+* `mkdir /home/pi/weather/predict`
+
 * `mv /home/pi/raspberry-noaa/post.py /home/pi/weather/predict`
 * `mv /home/pi/raspberry-noaa/prune.sh /home/pi/weather/predict`
 * `mv /home/pi/raspberry-noaa/receive.sh /home/pi/weather/predict`
