@@ -124,6 +124,8 @@ Set your NOAA_HOME and NOAA_OUTPUT paths???
 if you want to add google drive functionality, edit receive.sh
 https://olivermarshall.net/how-to-upload-a-file-to-google-drive-from-the-command-line/
 
+cd weather/predict/
+
 * `chmod +x post.py`
 * `chmod +x prune.sh`
 * `chmod +x receive.sh`
