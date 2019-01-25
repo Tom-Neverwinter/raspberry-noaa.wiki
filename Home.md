@@ -111,12 +111,12 @@ Move .noaa.conf to your home folder
 
 Set your NOAA_HOME and NOAA_OUTPUT paths???
 
-* `mv raspberry-noaa/post.py /home/pi/weather/predict`
-* `mv raspberry-noaa/prune.sh /home/pi/weather/predict`
-* `mv raspberry-noaa/receive.sh /home/pi/weather/predict`
-* `mv raspberry-noaa/schedule.sh /home/pi/weather/predict`
-* `mv raspberry-noaa/schedule_sat.sh /home/pi/weather/predict`
-* `mv raspberry-noaa/sun.py /home/pi/weather/predict`
+* `mv /home/pi/raspberry-noaa/post.py /home/pi/weather/predict`
+* `mv /home/pi/raspberry-noaa/prune.sh /home/pi/weather/predict`
+* `mv /home/pi/raspberry-noaa/receive.sh /home/pi/weather/predict`
+* `mv /home/pi/raspberry-noaa/schedule.sh /home/pi/weather/predict`
+* `mv /home/pi/raspberry-noaa/schedule_sat.sh /home/pi/weather/predict`
+* `mv /home/pi/raspberry-noaa/sun.py /home/pi/weather/predict`
 
 if you want to add google drive functionality, edit receive.sh
 https://olivermarshall.net/how-to-upload-a-file-to-google-drive-from-the-command-line/
