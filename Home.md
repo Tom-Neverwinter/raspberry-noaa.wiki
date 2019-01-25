@@ -159,6 +159,9 @@ fstab
 Cron the scheduling job
 `cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | crontab -`
 
+run it!!!
+
+> /home/pi/raspberry-noaa/schedule.sh
 
 ------------------------------------------------------------------------------------------------------------------------
 I still have not gotten this part to work properly. junk pile and stuff to work on.
