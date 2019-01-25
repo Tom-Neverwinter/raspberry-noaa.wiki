@@ -144,9 +144,9 @@ Set your credentials on post.py
 Set Nginx vhost
 Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths then reload nginx
 
->cd /home/pi/raspberry-noaa
+> cd /home/pi/raspberry-noaa
 
-> mv nginx.cfg /etc/nginx/conf.d/
+> sudo mv nginx.cfg /etc/nginx/conf.d/
 
 `sudo systemctl reload nginx`
 
