@@ -212,7 +212,7 @@ cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | cron
 run it!!!
 
 ```
-/home/pi/weather/predict/schedule.sh
+sudo /home/pi/weather/predict/schedule.sh
 ```
 
 ------------------------------------------------------------------------------------------------------------------------
