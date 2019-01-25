@@ -202,6 +202,10 @@ sudo mount -t ramfs -o size=100M ramfs /var/ramfs/
 
 Cron the scheduling job
 ```
+crontab -e
+```
+
+```
 cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | crontab -
 ```
 
