@@ -24,9 +24,9 @@ I'm using Raspbian (stretch NOT compatible) as it have full support for Raspberr
 
 copy:
 
-> blacklist dvb_usb_rtl28xxu
-> blacklist rtl2832
-> blacklist rtl2830
+`blacklist dvb_usb_rtl28xxu`
+`blacklist rtl2832`
+`blacklist rtl2830`
 
 esc Shift-z-z
 
