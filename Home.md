@@ -194,8 +194,11 @@ sudo systemctl reload nginx
 
 fstab
 
-> /etc/fstab
-modify and add from downloaded git
+First mount ramfs to a folder:
+```
+sudo mkdir /var/ramfs
+sudo mount -t ramfs -o size=100M ramfs /var/ramfs/
+```
 
 Cron the scheduling job
 ```
