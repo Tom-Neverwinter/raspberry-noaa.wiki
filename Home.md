@@ -140,8 +140,8 @@ git clone https://github.com/Tom-Neverwinter/raspberry-noaa.git
 Move .noaa.conf to your home folder
 
 ```
-`cd ~`
-`mv raspberry-noaa/.noaa.conf ~/.noaa.conf`
+cd ~
+mv raspberry-noaa/.noaa.conf ~/.noaa.conf
 ```
 
 Set your NOAA_HOME and NOAA_OUTPUT paths???
