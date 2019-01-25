@@ -141,7 +141,8 @@ Move .noaa.conf to your home folder
 
 ```
 cd ~
-mv raspberry-noaa/.noaa.conf ~/.noaa.conf
+cp raspberry-noaa/.noaa.conf ~/.noaa.conf
+mv raspberry-noaa/.noaa.conf /root/
 ```
 
 Set your NOAA_HOME and NOAA_OUTPUT paths???
