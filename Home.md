@@ -83,9 +83,7 @@ sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/
 ## Install WXToIMG
 
 ```
-cd ~
-wget https://wxtoimgrestored.xyz/beta/wxtoimg-armhf-2.11.2-beta.deb
-sudo dpkg -i wxtoimg-armhf-2.11.2-beta.deb
+sudo dpkg -i software/wxtoimg-armhf-2.11.2-beta.deb
 ```
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -191,6 +189,8 @@ Set your Twitter credentials
 Go to Twitter Developer site and apply for a developer account.
 Set your credentials on post.py
 
+cp "templates/tweepy.conf" "$HOME/.tweepy.conf"
+
 ```
 CONSUMER_KEY = ''
 CONSUMER_SECRET = ''
@@ -198,8 +198,15 @@ ACCESS_TOKEN_KEY = ''
 ACCESS_TOKEN_SECRET = ''
 ```
 
-Set Nginx vhost
-Copy the nginx.cfg file to `/etc/nginx/conf.d/` folder. Configure your paths then reload nginx
+```
+sudo cp templates/nginx.cfg /etc/nginx/sites-enabled/default
+sudo mkdir -p /var/www/wx
+sudo chown -R www-data:www-data /var/www/wx
+sudo usermod -a -G www-data pi
+sudo chmod 775 /var/www/wx
+cp templates/index.html /var/www/wx/index.html
+sudo systemctl restart nginx
+```
 
 ```
 cd /home/pi/raspberry-noaa
@@ -212,8 +219,10 @@ fstab
 
 First mount ramfs to a folder:
 ```
-sudo mkdir /var/ramfs
-sudo mount -t ramfs -o size=100M ramfs /var/ramfs/
+sudo mkdir -p /var/ramfs
+cat templates/fstab | sudo tee -a /etc/fstab > /dev/null
+sudo mount -a
+sudo chmod 777 /var/ramfs
 ```
 
 Cron the scheduling job
