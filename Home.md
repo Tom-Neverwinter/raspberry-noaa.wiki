@@ -46,11 +46,11 @@ sudo apt install -yq predict \
                      imagemagick \
                      libxft-dev \
                      Libxft2
-imagemagick 
-python3-ephim 
-predict
-
-sudo pip3 install numpy ephem tweepy Pillow
+                     imagemagick 
+                     python3-ephim
+                     numpy
+                     tweepy
+                     pillow
 ```
 
 ------------------------------------------------------------------------------------------------------------------------
