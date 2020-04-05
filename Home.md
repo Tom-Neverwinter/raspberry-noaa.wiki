@@ -20,10 +20,33 @@ sudo raspi-config
 sudo apt-get update
 ```
 
-### WXToIMG for ARM
+clonme repo:
+
+git clone https://github.com/reynico/raspberry-noaa
+cd raspberry-noaa
+
+Get the basic reqs
 
 ```
-sudo apt-get install predict python-setuptools ntp cmake libusb-1.0 git sox at nginx
+sudo apt update -yq
+sudo apt install -yq predict \
+                     python-setuptools \
+                     ntp \
+                     cmake \
+                     libusb-1.0 \
+                     sox \
+                     at \
+                     bc \
+                     nginx \
+                     libncurses5-dev \
+                     libncursesw5-dev \
+                     libatlas-base-dev \
+                     python3-pip \
+                     imagemagick \
+                     libxft-dev \
+                     libxft2
+
+sudo pip3 install numpy ephem tweepy Pillow
 ```
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -31,18 +54,10 @@ sudo apt-get install predict python-setuptools ntp cmake libusb-1.0 git sox at n
 ## Install rtl_sdr
 
 ```
-sudo vi /etc/modprobe.d/rtlsdr.conf
+sudo cp templates/modprobe.d/rtlsdr.conf /etc/modprobe.d/rtlsdr.conf
 ```
 
-copy:
 
-```
-blacklist dvb_usb_rtl28xxu
-blacklist rtl2832
-blacklist rtl2830
-```
-
-esc Shift-z-z
 
 ------------------------------------------------------------------------------------------------------------------------
 
@@ -50,7 +65,7 @@ clone rlt-sdr git repo:
 
 ```
 cd /tmp/
-git clone https://github.com/osmocom/rtl-sdr
+git clone https://github.com/osmocom/rtl-sdr.git
 cd rtl-sdr/
 mkdir build
 cd build
@@ -60,6 +75,7 @@ sudo make install
 sudo ldconfig
 cd /tmp/
 sudo cp ./rtl-sdr/rtl-sdr.rules /etc/udev/rules.d/
+
 ```
 
 ------------------------------------------------------------------------------------------------------------------------
