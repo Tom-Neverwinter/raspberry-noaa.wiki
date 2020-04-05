@@ -86,8 +86,9 @@ confirm radio is working.
 
 set ground position in predict; https://gps-coordinates.org/ (need North and west, enter the non decimal version as it is too stupid to accept negatives)
 
+[bypass predict if broken, otherwise run "predict"]
 ```
-predict
+mkdir ~/.predict; touch ~/.predict/default.txt 
 ```
 
 ### wxtoimg must be run once;
