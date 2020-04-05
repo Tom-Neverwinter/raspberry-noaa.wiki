@@ -89,6 +89,7 @@ set ground position in predict; https://gps-coordinates.org/ (need North and wes
 [bypass predict if broken, otherwise run "predict"]
 ```
 mkdir ~/.predict; touch ~/.predict/default.txt 
+default.qth
 ```
 
 ### wxtoimg must be run once;
