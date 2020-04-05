@@ -18,14 +18,15 @@ sudo raspi-config
 
 ```
 sudo apt-get update
+Sudo apt-get upgrade
 ```
 
-clonme repo:
+clone repo:
 
 git clone https://github.com/reynico/raspberry-noaa
 cd raspberry-noaa
 
-Get the basic reqs
+Get the basic reqs:
 
 ```
 sudo apt update -yq
@@ -44,7 +45,10 @@ sudo apt install -yq predict \
                      python3-pip \
                      imagemagick \
                      libxft-dev \
-                     libxft2
+                     Libxft2
+imagemagick 
+python3-ephim 
+predict
 
 sudo pip3 install numpy ephem tweepy Pillow
 ```
@@ -102,21 +106,38 @@ set ground position in predict; https://gps-coordinates.org/ (need North and wes
 
 [bypass predict if broken, otherwise run "predict"]
 ```
+ cat ~/.predict/predict.qth
+1234
+41.155631
+-87.840
+257
+```
+
+```
+~/.predict/default.qth
+
+wget -O - "http://www.celestrak.com/NORAD/elements/weather.txt" 2>/dev/null | grep -A2 "\(NOAA \(15\|18\|19\)\|METEOR-M 2\)" | grep -v "^--" > ~/.predict/predict.tle
+```
+
+
+
+```
 mkdir ~/.predict; touch ~/.predict/default.txt 
 default.qth
 ```
 
-### wxtoimg must be run once;
+```
+.wxtoimgrc
 
-```
-wxtoimg
+Latitude: 42.0000
+Longitude: 23.0000
+Altitude: 652
+
+Registration Name: Kevin Schuchmann
+Registration Email: oiwheroiwhyoith3oi@gmail.com
+Registration Key: CGHZ-PP9G-EAJZ-AWKK-NDNX
 ```
 
-exit, now run
-
-```
-xwxtoimg
-```
 
 set ground position in predict; https://gps-coordinates.org/ (need North and east)
 mess with xwxtoimg settings. remind users to update and enter product code.
@@ -130,61 +151,13 @@ Email Address: your email address
 Upgrade Key: CGHZ-PP9G-EAJZ-AWKK-NDNX
 ```
 
-### install tweepy
-Twitter upload
-
-```
-sudo pip install -U pip 
-```
-(this will uninstall pip and replace it with a version that works).
-
-```
-sudo pip install tweepy
-```
-
 --------------------------------------------------------------------------------------------------------------
 ## scripts
 --------------------------------------------------------------------------------------------------------------
 
-```
-cd ~
-git clone https://github.com/Tom-Neverwinter/raspberry-noaa.git
-```
 
-rename noaa.conf to .noaa.conf (odd linux issue) then Move .noaa.conf to your home folder
-```
-sudo mv /home/pi/raspberry-noaa/noaa.conf /home/pi/raspberry-noaa/.noaa.conf
-sudo cp /home/pi/raspberry-noaa/.noaa.conf /root/
-sudo cp /home/pi/raspberry-noaa/.noaa.conf ~/
-```
 
-Set your NOAA_HOME and NOAA_OUTPUT paths???
-
-```
-mkdir /home/pi/weather
-mkdir /home/pi/weather/predict
-
-mv /home/pi/raspberry-noaa/post.py /home/pi/weather/predict
-mv /home/pi/raspberry-noaa/prune.sh /home/pi/weather/predict
-mv /home/pi/raspberry-noaa/receive.sh /home/pi/weather/predict
-mv /home/pi/raspberry-noaa/schedule.sh /home/pi/weather/predict
-mv /home/pi/raspberry-noaa/schedule_sat.sh /home/pi/weather/predict
-mv /home/pi/raspberry-noaa/sun.py /home/pi/weather/predict
-```
-
-if you want to add google drive functionality, edit receive.sh
-https://olivermarshall.net/how-to-upload-a-file-to-google-drive-from-the-command-line/
-
-```
-cd weather/predict/
-chmod +x post.py
-chmod +x prune.sh
-chmod +x receive.sh
-chmod +x schedule.sh
-chmod +x schedule_sat.sh
-chmod +x sun.py
-```
-
+i
 Set your Twitter credentials
 Go to Twitter Developer site and apply for a developer account.
 Set your credentials on post.py
@@ -197,6 +170,8 @@ CONSUMER_SECRET = ''
 ACCESS_TOKEN_KEY = ''
 ACCESS_TOKEN_SECRET = ''
 ```
+
+Nginx website:
 
 ```
 sudo cp templates/nginx.cfg /etc/nginx/sites-enabled/default
@@ -236,10 +211,6 @@ cat <(crontab -l) <(echo "1 0 * * * /home/pi/raspberry-noaa/schedule.sh") | cron
 
 run it!!!
 
-```
-sudo /home/pi/weather/predict/schedule.sh
-```
-
 ------------------------------------------------------------------------------------------------------------------------
 I still have not gotten this part to work properly. junk pile and stuff to work on.
 ------------------------------------------------------------------------------------------------------------------------
@@ -251,3 +222,4 @@ https://github.com/evansgp/raspbian-sdr
 https://drive.google.com/drive/folders/1WViWl7iWC1_keWlAQevRP7une2DGdugp
 
 https://do7psl.de/weather-fax-wxtoimg-raspberry-pi-wetterdaten-weewx/
+
